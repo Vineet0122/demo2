@@ -1,0 +1,1734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Élite | Luxury Service Booking</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* Reset & Base - Mobile First */
+        :root {
+            --primary: #8B5CF6;
+            --primary-dark: #7C3AED;
+            --secondary: #EC4899;
+            --accent: #10B981;
+            --dark: #111827;
+            --darker: #0F172A;
+            --light: #F8FAFC;
+            --gray: #64748B;
+            --gray-light: #E2E8F0;
+            --gold: #F59E0B;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 40px rgba(0, 0, 0, 0.2);
+            --radius: 12px;
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: var(--light);
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        /* Touch-friendly Typography */
+        h1, h2, h3, h4 {
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+        
+        h1 { 
+            font-size: clamp(2rem, 6vw, 3.5rem);
+            letter-spacing: -0.5px;
+        }
+        
+        h2 { 
+            font-size: clamp(1.75rem, 5vw, 2.75rem);
+        }
+        
+        h3 { 
+            font-size: clamp(1.5rem, 4vw, 2.25rem);
+        }
+        
+        h4 { 
+            font-size: clamp(1.25rem, 3vw, 1.75rem);
+        }
+        
+        p {
+            margin-bottom: 1.25rem;
+            color: var(--gray);
+            font-size: clamp(1rem, 1.2vw, 1.125rem);
+            font-weight: 400;
+        }
+        
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+        
+        /* Responsive Container */
+        .container {
+            width: 100%;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+        
+        /* Responsive Sections */
+        section {
+            padding: clamp(3rem, 8vw, 5rem) 0;
+        }
+        
+        /* Touch-friendly Buttons (44px minimum) */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: clamp(1rem, 2vw, 1.125rem) clamp(1.5rem, 3vw, 2rem);
+            border-radius: var(--radius);
+            font-weight: 600;
+            font-size: clamp(0.95rem, 1.5vw, 1rem);
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            gap: 0.75rem;
+            min-height: 48px;
+            text-align: center;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+        }
+        
+        .btn-primary:hover, .btn-primary:active {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+        
+        .btn-secondary:hover, .btn-secondary:active {
+            background: rgba(139, 92, 246, 0.1);
+            transform: translateY(-3px);
+        }
+        
+        .btn-whatsapp {
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            color: white;
+        }
+        
+        .btn-whatsapp:hover, .btn-whatsapp:active {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 10px 30px rgba(37, 211, 102, 0.3);
+        }
+        
+        .btn-full {
+            width: 100%;
+        }
+        
+        /* Fixed Header - Responsive */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 0;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: clamp(1.5rem, 3vw, 1.75rem);
+            font-weight: 800;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        /* Mobile Menu Toggle */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--dark);
+            cursor: pointer;
+            width: 44px;
+            height: 44px;
+            border-radius: 8px;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+        
+        .menu-toggle:active {
+            background: var(--gray-light);
+        }
+        
+        /* Navigation - Responsive */
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        
+        .nav-links a {
+            font-weight: 500;
+            padding: 0.5rem 0;
+            position: relative;
+            font-size: 1rem;
+        }
+        
+        .nav-links a:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: var(--transition);
+        }
+        
+        .nav-links a:hover:after,
+        .nav-links a.active:after {
+            width: 100%;
+        }
+        
+        /* Hero Section - Responsive */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: calc(80px + clamp(3rem, 10vw, 6rem)) 0 clamp(3rem, 8vw, 5rem);
+            text-align: center;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero h1 {
+            margin-bottom: 1.5rem;
+        }
+        
+        .hero p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: clamp(1.1rem, 2vw, 1.3rem);
+            margin-bottom: 2.5rem;
+        }
+        
+        .hero-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        /* Stats Bar */
+        .stats-bar {
+            background: white;
+            padding: 2rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            margin-top: -3rem;
+            position: relative;
+            z-index: 100;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1.5rem;
+            text-align: center;
+        }
+        
+        .stat-item h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Services Section - Responsive Grid */
+        .services {
+            background: var(--light);
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: clamp(2rem, 5vw, 3.5rem);
+        }
+        
+        .section-header h2 {
+            position: relative;
+            display: inline-block;
+            padding-bottom: 1rem;
+        }
+        
+        .section-header h2:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 2px;
+        }
+        
+        /* Services Grid - Responsive */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .service-card {
+            background: white;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid var(--gray-light);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .service-card:active {
+            transform: scale(0.98);
+        }
+        
+        .service-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .service-content {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .service-category {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: rgba(139, 92, 246, 0.1);
+            color: var(--primary);
+            border-radius: 50px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .service-features {
+            list-style: none;
+            margin: 1.5rem 0;
+            flex-grow: 1;
+        }
+        
+        .service-features li {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.75rem;
+            color: var(--gray);
+        }
+        
+        .service-features i {
+            color: var(--accent);
+            font-size: 0.9rem;
+        }
+        
+        .service-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--gray-light);
+            gap: 1rem;
+        }
+        
+        .service-price {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--dark);
+        }
+        
+        .service-price span {
+            font-size: 0.875rem;
+            color: var(--gray);
+            font-weight: 400;
+            display: block;
+        }
+        
+        /* Booking Section - Responsive Form */
+        .booking {
+            background: linear-gradient(135deg, #f0f4ff 0%, #e6eeff 100%);
+        }
+        
+        .booking-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+        }
+        
+        @media (min-width: 992px) {
+            .booking-container {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        
+        .booking-form {
+            background: white;
+            padding: clamp(1.5rem, 3vw, 2.5rem);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid var(--gray-light);
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: 'Poppins', sans-serif;
+            transition: var(--transition);
+            background: white;
+            -webkit-appearance: none;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1);
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+        
+        @media (min-width: 576px) {
+            .form-row {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        
+        /* Features List - Touch Friendly */
+        .features-list {
+            list-style: none;
+            margin: 2rem 0;
+        }
+        
+        .features-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background: white;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+        }
+        
+        .features-list i {
+            color: var(--primary);
+            font-size: 1.5rem;
+            flex-shrink: 0;
+            margin-top: 0.25rem;
+        }
+        
+        /* WhatsApp CTA */
+        .whatsapp-cta {
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            color: white;
+            text-align: center;
+            padding: 4rem 0;
+        }
+        
+        .whatsapp-cta h2 {
+            margin-bottom: 1rem;
+        }
+        
+        .whatsapp-cta p {
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+        
+        /* Testimonials */
+        .testimonials {
+            background: var(--light);
+        }
+        
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .testimonial-card {
+            background: white;
+            padding: 2rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            color: var(--gray);
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            overflow: hidden;
+            background: var(--gray-light);
+        }
+        
+        /* Mobile Bottom Navigation */
+        .mobile-bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: white;
+            display: none;
+            justify-content: space-around;
+            padding: 0.75rem;
+            box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+        }
+        
+        .mobile-nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem;
+            border-radius: 8px;
+            min-width: 70px;
+            transition: var(--transition);
+        }
+        
+        .mobile-nav-item.active {
+            background: rgba(139, 92, 246, 0.1);
+            color: var(--primary);
+        }
+        
+        .mobile-nav-item i {
+            font-size: 1.25rem;
+        }
+        
+        .mobile-nav-item span {
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+        
+        /* Footer - Responsive */
+        footer {
+            background: var(--darker);
+            color: white;
+            padding: 4rem 0 2rem;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+        
+        .footer-section h3 {
+            color: white;
+            margin-bottom: 1.5rem;
+            font-size: 1.25rem;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.75rem;
+        }
+        
+        .footer-links a {
+            color: var(--gray-light);
+        }
+        
+        .footer-links a:hover {
+            color: white;
+            padding-left: 0.5rem;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+        }
+        
+        .social-links a:active {
+            transform: scale(0.95);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--gray);
+            font-size: 0.875rem;
+        }
+        
+        /* WhatsApp Floating Button */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 5rem;
+            right: 1.5rem;
+            z-index: 999;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 1rem;
+        }
+        
+        .whatsapp-button {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            background: #25D366;
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.3);
+            transition: var(--transition);
+            text-decoration: none;
+            min-width: 60px;
+            min-height: 60px;
+            justify-content: center;
+        }
+        
+        .whatsapp-button:active {
+            transform: scale(0.95);
+        }
+        
+        /* Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 1.5rem;
+            right: 1.5rem;
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            z-index: 998;
+            border: none;
+        }
+        
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .back-to-top:active {
+            transform: scale(0.95);
+        }
+        
+        /* Service Modal */
+        .service-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            backdrop-filter: blur(5px);
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: var(--radius);
+            max-width: 600px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: modalSlide 0.3s ease;
+        }
+        
+        @keyframes modalSlide {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Responsive Breakpoints */
+        @media (max-width: 768px) {
+            /* Show mobile menu toggle */
+            .menu-toggle {
+                display: flex;
+            }
+            
+            /* Hide desktop nav menu */
+            .nav-menu {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                padding: 1rem;
+                transform: translateY(-100%);
+                opacity: 0;
+                transition: var(--transition);
+                box-shadow: var(--shadow);
+                z-index: 999;
+            }
+            
+            .nav-menu.active {
+                transform: translateY(0);
+                opacity: 1;
+            }
+            
+            .nav-links {
+                flex-direction: column;
+                width: 100%;
+                gap: 0;
+            }
+            
+            .nav-links li {
+                width: 100%;
+            }
+            
+            .nav-links a {
+                display: block;
+                padding: 1rem;
+                border-bottom: 1px solid var(--gray-light);
+            }
+            
+            .nav-links a:last-child {
+                border-bottom: none;
+            }
+            
+            /* Adjust hero actions for mobile */
+            .hero-actions {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            /* Show mobile bottom navigation */
+            .mobile-bottom-nav {
+                display: flex;
+            }
+            
+            /* Adjust body padding for bottom nav */
+            body {
+                padding-bottom: 70px;
+            }
+            
+            /* Hide WhatsApp text on mobile */
+            .whatsapp-button span {
+                display: none;
+            }
+            
+            .whatsapp-button {
+                padding: 1rem;
+                width: 60px;
+                height: 60px;
+            }
+            
+            .whatsapp-button i {
+                font-size: 1.5rem;
+                margin: 0;
+            }
+            
+            /* Adjust floating button position */
+            .whatsapp-float {
+                bottom: 6rem;
+                right: 1rem;
+            }
+            
+            .back-to-top {
+                bottom: 6rem;
+                right: 1rem;
+            }
+        }
+        
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .testimonials-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (min-width: 1025px) {
+            .services-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+        
+        /* Utility Classes */
+        .text-center { text-align: center; }
+        .mt-1 { margin-top: 1rem; }
+        .mt-2 { margin-top: 2rem; }
+        .mb-1 { margin-bottom: 1rem; }
+        .mb-2 { margin-bottom: 2rem; }
+        .py-2 { padding: 2rem 0; }
+        
+        /* Loading Animation */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(139, 92, 246, 0.3);
+            border-radius: 50%;
+            border-top-color: var(--primary);
+            animation: spin 1s ease-in-out infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Success Message */
+        .success-message {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            display: none;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        /* Enhanced Touch Feedback */
+        button, .btn, .service-card, .mobile-nav-item {
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        button:active, .btn:active, .service-card:active {
+            transition: transform 0.1s ease;
+        }
+        
+        /* Prevent text selection on mobile */
+        .no-select {
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+        
+        /* Smooth scrolling for iOS */
+        .smooth-scroll {
+            -webkit-overflow-scrolling: touch;
+        }
+    </style>
+</head>
+<body class="smooth-scroll">
+    <!-- Skip to main content (Accessibility) -->
+    <a href="#main-content" class="sr-only" style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;">
+        Skip to main content
+    </a>
+    
+    <!-- Header -->
+    <header id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="#" class="logo">
+                    <i class="fas fa-crown"></i>
+                    Élite
+                </a>
+                
+                <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">
+                    <i class="fas fa-bars"></i>
+                </button>
+                
+                <div class="nav-menu">
+                    <ul class="nav-links">
+                        <li><a href="#home" class="active">Home</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#booking">Booking</a></li>
+                        <li><a href="#testimonials">Reviews</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                    <a href="https://wa.me/1234567890?text=Hi%20Élite,%20I'm%20interested%20in%20your%20services" 
+                       class="btn btn-primary" target="_blank">
+                        <i class="fab fa-whatsapp"></i> Book Now
+                    </a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="mobile-bottom-nav">
+        <a href="#home" class="mobile-nav-item active">
+            <i class="fas fa-home"></i>
+            <span>Home</span>
+        </a>
+        <a href="#services" class="mobile-nav-item">
+            <i class="fas fa-gem"></i>
+            <span>Services</span>
+        </a>
+        <a href="#booking" class="mobile-nav-item">
+            <i class="fas fa-calendar-check"></i>
+            <span>Book</span>
+        </a>
+        <a href="#contact" class="mobile-nav-item">
+            <i class="fas fa-phone"></i>
+            <span>Contact</span>
+        </a>
+    </nav>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" aria-label="Back to top">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Premium Service Booking Made Simple</h1>
+                <p>Connect with verified professionals for premium experiences. Book instantly via WhatsApp with complete discretion and security.</p>
+                <div class="hero-actions">
+                    <a href="#services" class="btn btn-primary">
+                        <i class="fas fa-gem"></i> Explore Services
+                    </a>
+                    <a href="https://wa.me/1234567890?text=Hi%20Élite,%20I'd%20like%20to%20inquire%20about%20your%20services" 
+                       class="btn btn-secondary" target="_blank">
+                        <i class="fab fa-whatsapp"></i> WhatsApp Inquiry
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Bar -->
+    <div class="container">
+        <div class="stats-bar">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <h3 id="stat1">0</h3>
+                    <p>Premium Services</p>
+                </div>
+                <div class="stat-item">
+                    <h3 id="stat2">0</h3>
+                    <p>Satisfied Clients</p>
+                </div>
+                <div class="stat-item">
+                    <h3 id="stat3">0</h3>
+                    <p>Expert Providers</p>
+                </div>
+                <div class="stat-item">
+                    <h3>24/7</h3>
+                    <p>Support Available</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-header">
+                <h2>Premium Services</h2>
+                <p>Choose from our curated selection of premium experiences</p>
+            </div>
+            
+            <div class="services-grid" id="servicesContainer">
+                <!-- Services loaded dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Section -->
+    <section class="booking" id="booking">
+        <div class="container">
+            <div class="section-header">
+                <h2>Book Your Experience</h2>
+                <p>Fill out the form or contact us directly via WhatsApp</p>
+            </div>
+            
+            <div class="success-message" id="successMessage">
+                <i class="fas fa-check-circle"></i>
+                <div>
+                    <strong>Booking Request Sent!</strong>
+                    <p>We'll contact you shortly via WhatsApp to confirm details.</p>
+                </div>
+            </div>
+            
+            <div class="booking-container">
+                <div class="booking-form">
+                    <form id="bookingForm">
+                        <div class="form-group">
+                            <label class="form-label">Full Name</label>
+                            <input type="text" class="form-control" placeholder="Enter your full name" required>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">Phone Number</label>
+                                <input type="tel" class="form-control" placeholder="Your WhatsApp number" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Email Address</label>
+                                <input type="email" class="form-control" placeholder="Your email address" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Service Type</label>
+                            <select class="form-control" required>
+                                <option value="">Select a service</option>
+                                <option value="executive">Executive Companion - $450</option>
+                                <option value="evening">Evening Experience - $350</option>
+                                <option value="travel">Travel Partner - $1200</option>
+                                <option value="custom">Custom Service</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">Preferred Date</label>
+                                <input type="date" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Preferred Time</label>
+                                <select class="form-control" required>
+                                    <option value="">Select time</option>
+                                    <option value="morning">Morning (9AM-12PM)</option>
+                                    <option value="afternoon">Afternoon (1PM-5PM)</option>
+                                    <option value="evening">Evening (6PM-10PM)</option>
+                                    <option value="night">Night (10PM-2AM)</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Special Requests</label>
+                            <textarea class="form-control" rows="3" placeholder="Any special requirements or preferences..."></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary btn-full" id="submitBtn">
+                            <span id="submitText">Submit Booking Request</span>
+                            <span class="loading" id="loadingSpinner" style="display: none;"></span>
+                        </button>
+                        
+                        <p class="text-center mt-2" style="font-size: 0.875rem; color: var(--gray);">
+                            <i class="fas fa-lock"></i> Your information is secure and confidential
+                        </p>
+                    </form>
+                </div>
+                
+                <div>
+                    <h3>Why Choose Élite?</h3>
+                    <p>We provide premium, discreet service with verified professionals. Your satisfaction and privacy are our top priorities.</p>
+                    
+                    <ul class="features-list">
+                        <li>
+                            <i class="fas fa-shield-alt"></i>
+                            <div>
+                                <strong>Verified & Secure</strong>
+                                <p>All providers thoroughly vetted and verified</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-user-check"></i>
+                            <div>
+                                <strong>Professional Service</strong>
+                                <p>Highly trained and discreet professionals</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-clock"></i>
+                            <div>
+                                <strong>24/7 Support</strong>
+                                <p>Always available for assistance</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-heart"></i>
+                            <div>
+                                <strong>Personalized Matching</strong>
+                                <p>Tailored to your specific preferences</p>
+                            </div>
+                        </li>
+                    </ul>
+                    
+                    <div class="mt-2">
+                        <p><strong>Need immediate assistance?</strong></p>
+                        <a href="https://wa.me/1234567890?text=Hi%20Élite,%20I%20need%20immediate%20assistance%20with%20a%20booking" 
+                           class="btn btn-whatsapp btn-full" target="_blank">
+                            <i class="fab fa-whatsapp"></i> Chat on WhatsApp
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <h2>Client Reviews</h2>
+                <p>What our clients say about their experiences</p>
+            </div>
+            
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "Exceptional service and professionalism. Made my business trip unforgettable. Highly recommend!"
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar"></div>
+                        <div>
+                            <h4>Michael R.</h4>
+                            <p>Business Executive</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "Discreet, professional, and exactly what I needed for the gala event. Will definitely book again!"
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar"></div>
+                        <div>
+                            <h4>Sarah L.</h4>
+                            <p>Event Organizer</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "The travel companion service exceeded all expectations. Everything was perfectly arranged."
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar"></div>
+                        <div>
+                            <h4>James K.</h4>
+                            <p>Frequent Traveler</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WhatsApp CTA -->
+    <section class="whatsapp-cta">
+        <div class="container">
+            <h2>Instant WhatsApp Booking</h2>
+            <p>For fastest response and immediate confirmation, message us directly on WhatsApp. Our team is available 24/7.</p>
+            <a href="https://wa.me/1234567890?text=Hi%20Élite,%20I'm%20interested%20in%20booking%20a%20service" 
+               class="btn btn-primary" target="_blank">
+                <i class="fab fa-whatsapp"></i> Start WhatsApp Chat
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h3>Élite</h3>
+                    <p>Premium service booking platform connecting clients with verified professionals for discreet and exceptional experiences.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Telegram"><i class="fab fa-telegram"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#booking">Booking</a></li>
+                        <li><a href="#testimonials">Reviews</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <ul class="footer-links">
+                        <li><a href="tel:+15551234567"><i class="fas fa-phone"></i> +1 (555) 123-4567</a></li>
+                        <li><a href="mailto:info@elitebooking.com"><i class="fas fa-envelope"></i> info@elitebooking.com</a></li>
+                        <li><a href="#"><i class="fas fa-clock"></i> 24/7 Availability</a></li>
+                        <li><a href="#"><i class="fas fa-map-marker-alt"></i> Global Service</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Élite Premium Booking. All rights reserved.</p>
+                <p class="mt-1">For demonstration purposes only.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <div class="whatsapp-float">
+        <a href="https://wa.me/1234567890?text=Hi%20Élite,%20I'm%20interested%20in%20your%20services" 
+           class="whatsapp-button" target="_blank" aria-label="Chat on WhatsApp">
+            <i class="fab fa-whatsapp"></i>
+            <span>Chat Now</span>
+        </a>
+    </div>
+
+    <!-- Service Modal -->
+    <div class="service-modal" id="serviceModal">
+        <div class="modal-content">
+            <!-- Content loaded dynamically -->
+        </div>
+    </div>
+
+    <script>
+        // Services Data
+        const services = [
+            {
+                id: 1,
+                name: "Executive Companion",
+                category: "Business",
+                price: 450,
+                duration: "4 hours",
+                image: "https://images.unsplash.com/photo-1560250056-07ba64664864?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                description: "Professional companion for business meetings, conferences, and corporate events.",
+                features: ["Business attire", "Multilingual", "Corporate etiquette", "Discretion guaranteed"],
+                whatsapp: "Hi Élite, I'm interested in the Executive Companion service. Can you provide more details?"
+            },
+            {
+                id: 2,
+                name: "Evening Experience",
+                category: "Social",
+                price: 350,
+                duration: "3 hours",
+                image: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                description: "Elegant companion for fine dining, theater shows, and social gatherings.",
+                features: ["Fine dining knowledge", "Cultural awareness", "Elegant attire", "Charming personality"],
+                whatsapp: "Hello, I'd like to book the Evening Experience. What's available?"
+            },
+            {
+                id: 3,
+                name: "Travel Partner",
+                category: "Travel",
+                price: 1200,
+                duration: "Weekend",
+                image: "https://images.unsplash.com/photo-1519457431-44ccd64a579b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                description: "Adventure companion for weekend getaways and travel experiences.",
+                features: ["Travel planning", "24/7 companionship", "Adventurous spirit", "Photography skills"],
+                whatsapp: "I'm interested in the Travel Partner service. Can we discuss options?"
+            },
+            {
+                id: 4,
+                name: "VIP Event Escort",
+                category: "Events",
+                price: 600,
+                duration: "5 hours",
+                image: "https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                description: "Exclusive companion for VIP events, galas, and high-profile gatherings.",
+                features: ["VIP treatment", "Red carpet ready", "Media trained", "Security aware"],
+                whatsapp: "Hi, I need a VIP Event Escort for an upcoming gala. Details?"
+            },
+            {
+                id: 5,
+                name: "Wellness Retreat",
+                category: "Wellness",
+                price: 400,
+                duration: "Day",
+                image: "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                description: "Mindfulness and wellness companion for relaxation retreats.",
+                features: ["Meditation guide", "Yoga companion", "Stress management", "Holistic approach"],
+                whatsapp: "Interested in the Wellness Retreat service. Availability?"
+            },
+            {
+                id: 6,
+                name: "Art Gallery Date",
+                category: "Cultural",
+                price: 300,
+                duration: "3 hours",
+                image: "https://images.unsplash.com/photo-1544717305-2782549b5136?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                description: "Cultured companion for art exhibitions and cultural events.",
+                features: ["Art knowledge", "Cultural insight", "Elegant style", "Social grace"],
+                whatsapp: "Hi, interested in the Art Gallery Date service. Details?"
+            }
+        ];
+
+        // DOM Elements
+        const menuToggle = document.querySelector('.menu-toggle');
+        const navMenu = document.querySelector('.nav-menu');
+        const servicesContainer = document.getElementById('servicesContainer');
+        const bookingForm = document.getElementById('bookingForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const submitText = document.getElementById('submitText');
+        const loadingSpinner = document.getElementById('loadingSpinner');
+        const successMessage = document.getElementById('successMessage');
+        const serviceModal = document.getElementById('serviceModal');
+        const backToTop = document.querySelector('.back-to-top');
+        const mobileNavItems = document.querySelectorAll('.mobile-nav-item');
+        const stats = [
+            document.getElementById('stat1'),
+            document.getElementById('stat2'),
+            document.getElementById('stat3')
+        ];
+
+        // Initialize
+        function init() {
+            renderServices();
+            setupEventListeners();
+            updateStats();
+            setMinDate();
+        }
+
+        // Render Services
+        function renderServices() {
+            servicesContainer.innerHTML = '';
+            
+            services.forEach(service => {
+                const serviceCard = document.createElement('div');
+                serviceCard.className = 'service-card no-select';
+                serviceCard.dataset.id = service.id;
+                
+                serviceCard.innerHTML = `
+                    <img src="${service.image}" alt="${service.name}" class="service-image" loading="lazy">
+                    <div class="service-content">
+                        <span class="service-category">${service.category}</span>
+                        <h3>${service.name}</h3>
+                        <p>${service.description}</p>
+                        <ul class="service-features">
+                            ${service.features.map(feature => `
+                                <li><i class="fas fa-check"></i> ${feature}</li>
+                            `).join('')}
+                        </ul>
+                        <div class="service-footer">
+                            <div class="service-price">$${service.price}<span> / ${service.duration}</span></div>
+                            <button class="btn btn-whatsapp book-service" data-id="${service.id}">
+                                <i class="fab fa-whatsapp"></i> Book
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                servicesContainer.appendChild(serviceCard);
+            });
+        }
+
+        // Update Stats with Animation
+        function updateStats() {
+            animateCounter(stats[0], services.length, 1500);
+            animateCounter(stats[1], 423, 2000);
+            animateCounter(stats[2], 28, 1800);
+        }
+
+        function animateCounter(element, target, duration) {
+            let current = 0;
+            const increment = target / (duration / 16);
+            
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    element.textContent = target;
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(current);
+                }
+            }, 16);
+        }
+
+        // Set minimum date to today
+        function setMinDate() {
+            const dateInput = document.querySelector('input[type="date"]');
+            const today = new Date().toISOString().split('T')[0];
+            dateInput.min = today;
+        }
+
+        // Show Service Modal
+        function showServiceModal(serviceId) {
+            const service = services.find(s => s.id === serviceId);
+            if (!service) return;
+            
+            const modalContent = document.querySelector('.modal-content');
+            modalContent.innerHTML = `
+                <div style="padding: 2rem;">
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1.5rem;">
+                        <h3 style="margin: 0;">${service.name}</h3>
+                        <button onclick="closeServiceModal()" style="background: none; border: none; font-size: 1.5rem; color: var(--gray); cursor: pointer;">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    
+                    <img src="${service.image}" alt="${service.name}" style="width: 100%; height: 200px; object-fit: cover; border-radius: 8px; margin-bottom: 1.5rem;">
+                    
+                    <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem;">
+                        <span class="service-category">${service.category}</span>
+                        <div class="service-price">$${service.price}<span> / ${service.duration}</span></div>
+                    </div>
+                    
+                    <p style="margin-bottom: 1.5rem;">${service.description}</p>
+                    
+                    <h4 style="margin-bottom: 1rem;">Features:</h4>
+                    <ul class="service-features" style="margin-bottom: 2rem;">
+                        ${service.features.map(feature => `
+                            <li><i class="fas fa-check"></i> ${feature}</li>
+                        `).join('')}
+                    </ul>
+                    
+                    <a href="https://wa.me/1234567890?text=${encodeURIComponent(service.whatsapp)}" 
+                       class="btn btn-whatsapp btn-full" target="_blank" style="margin-bottom: 1rem;">
+                        <i class="fab fa-whatsapp"></i> Book ${service.name}
+                    </a>
+                    
+                    <button onclick="closeServiceModal()" class="btn btn-secondary btn-full">
+                        <i class="fas fa-times"></i> Close
+                    </button>
+                </div>
+            `;
+            
+            serviceModal.style.display = 'flex';
+        }
+
+        // Close Service Modal
+        function closeServiceModal() {
+            serviceModal.style.display = 'none';
+        }
+
+        // Setup Event Listeners
+        function setupEventListeners() {
+            // Mobile Menu Toggle
+            menuToggle.addEventListener('click', () => {
+                navMenu.classList.toggle('active');
+                const isExpanded = navMenu.classList.contains('active');
+                menuToggle.setAttribute('aria-expanded', isExpanded);
+            });
+
+            // Close menu when clicking outside
+            document.addEventListener('click', (e) => {
+                if (!menuToggle.contains(e.target) && !navMenu.contains(e.target)) {
+                    navMenu.classList.remove('active');
+                    menuToggle.setAttribute('aria-expanded', 'false');
+                }
+            });
+
+            // Close menu on link click
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.addEventListener('click', () => {
+                    navMenu.classList.remove('active');
+                    menuToggle.setAttribute('aria-expanded', 'false');
+                });
+            });
+
+            // Mobile Bottom Navigation
+            mobileNavItems.forEach(item => {
+                item.addEventListener('click', () => {
+                    mobileNavItems.forEach(i => i.classList.remove('active'));
+                    item.classList.add('active');
+                });
+            });
+
+            // Service Card Click
+            servicesContainer.addEventListener('click', (e) => {
+                const bookBtn = e.target.closest('.book-service');
+                if (bookBtn) {
+                    const serviceId = parseInt(bookBtn.dataset.id);
+                    showServiceModal(serviceId);
+                }
+                
+                // Whole card click on mobile
+                if (window.innerWidth < 768) {
+                    const serviceCard = e.target.closest('.service-card');
+                    if (serviceCard && !e.target.closest('.book-service')) {
+                        const serviceId = parseInt(serviceCard.dataset.id);
+                        showServiceModal(serviceId);
+                    }
+                }
+            });
+
+            // Close modal on outside click
+            serviceModal.addEventListener('click', (e) => {
+                if (e.target === serviceModal) {
+                    closeServiceModal();
+                }
+            });
+
+            // Close modal with escape key
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && serviceModal.style.display === 'flex') {
+                    closeServiceModal();
+                }
+            });
+
+            // Booking Form Submission
+            bookingForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                
+                // Show loading state
+                submitText.style.display = 'none';
+                loadingSpinner.style.display = 'inline-block';
+                submitBtn.disabled = true;
+                
+                // Simulate API call
+                await new Promise(resolve => setTimeout(resolve, 1500));
+                
+                // Get form data
+                const formData = new FormData(bookingForm);
+                const data = Object.fromEntries(formData);
+                
+                // Create WhatsApp message
+                const whatsappMessage = `New Booking Request:%0A%0A` +
+                                       `Name: ${data['0']}%0A` +
+                                       `Phone: ${data['1']}%0A` +
+                                       `Email: ${data['2']}%0A` +
+                                       `Service: ${data['3']}%0A` +
+                                       `Date: ${data['4']}%0A` +
+                                       `Time: ${data['5']}%0A` +
+                                       `Requests: ${data['6'] || 'None'}`;
+                
+                // Show success message
+                successMessage.style.display = 'flex';
+                
+                // Reset form
+                bookingForm.reset();
+                setMinDate();
+                
+                // Reset button state
+                submitText.style.display = 'inline';
+                loadingSpinner.style.display = 'none';
+                submitBtn.disabled = false;
+                
+                // Scroll to success message
+                successMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                
+                // Open WhatsApp after delay
+                setTimeout(() => {
+                    window.open(`https://wa.me/1234567890?text=${encodeURIComponent(whatsappMessage)}`, '_blank');
+                }, 1000);
+                
+                // Hide success message after 5 seconds
+                setTimeout(() => {
+                    successMessage.style.display = 'none';
+                }, 5000);
+            });
+
+            // Back to Top Button
+            window.addEventListener('scroll', () => {
+                if (window.pageYOffset > 300) {
+                    backToTop.classList.add('visible');
+                } else {
+                    backToTop.classList.remove('visible');
+                }
+            });
+
+            backToTop.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            // Update active navigation on scroll
+            window.addEventListener('scroll', updateActiveNav);
+
+            // WhatsApp button enhancement for mobile
+            const whatsappButton = document.querySelector('.whatsapp-button');
+            whatsappButton.addEventListener('click', (e) => {
+                if (window.innerWidth < 768) {
+                    e.preventDefault();
+                    window.open('https://wa.me/1234567890?text=Hi%20Élite,%20I\'m%20interested%20in%20your%20services', '_blank');
+                }
+            });
+
+            // Keyboard navigation
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    navMenu.classList.remove('active');
+                    menuToggle.setAttribute('aria-expanded', 'false');
+                    closeServiceModal();
+                }
+            });
+
+            // Prevent zoom on double-tap
+            let lastTouchEnd = 0;
+            document.addEventListener('touchend', (event) => {
+                const now = Date.now();
+                if (now - lastTouchEnd <= 300) {
+                    event.preventDefault();
+                }
+                lastTouchEnd = now;
+            }, false);
+
+            // Service card touch feedback
+            const serviceCards = document.querySelectorAll('.service-card');
+            serviceCards.forEach(card => {
+                card.addEventListener('touchstart', () => {
+                    card.style.transform = 'scale(0.98)';
+                });
+                
+                card.addEventListener('touchend', () => {
+                    card.style.transform = '';
+                });
+            });
+        }
+
+        // Update active navigation
+        function updateActiveNav() {
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.nav-links a');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+            
+            // Update mobile bottom nav
+            const mobileNavItem = document.querySelector(`.mobile-nav-item[href="#${current}"]`);
+            if (mobileNavItem) {
+                mobileNavItems.forEach(item => item.classList.remove('active'));
+                mobileNavItem.classList.add('active');
+            }
+        }
+
+        // Initialize on load
+        window.addEventListener('load', init);
+
+        // Service card hover effect for desktop
+        if (window.innerWidth > 768) {
+            document.addEventListener('mousemove', (e) => {
+                const cards = document.querySelectorAll('.service-card');
+                cards.forEach(card => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    
+                    if (x > 0 && x < rect.width && y > 0 && y < rect.height) {
+                        card.style.transform = 'translateY(-10px)';
+                    } else {
+                        card.style.transform = '';
+                    }
+                });
+            });
+        }
+
+        console.log('Élite Premium Booking Platform loaded successfully!');
+        console.log(`${services.length} premium services available`);
+    </script>
+</body>
+</html>
